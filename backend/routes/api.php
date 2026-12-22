@@ -9,5 +9,5 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-
+Route::post('/check', [VoucherController::class, 'check']);
 Route::post('/generate', [VoucherController::class, 'generate']);
