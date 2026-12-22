@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         working-directory: backend
         run: composer install --no-interaction --prefer-dist
+      - name: Create local environment file for Laravel bootstrap
+        working-directory: backend
+        run: cp .env.example .env
       - name: Run feature tests
         working-directory: backend
         run: php artisan test --testsuite=Feature
