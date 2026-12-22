@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CheckVoucherRequest;
 use App\Http\Requests\GenerateVoucherRequest;
 use App\Http\Resources\VoucherResource;
 use App\Models\Voucher;
@@ -14,6 +15,18 @@ class VoucherController extends Controller
         private readonly SeatGeneratorService $seatGenerator
     ) {}
 
+    /**
+     * POST /api/check
+     * Check whether a voucher has already been generated for a flight and date.
+     */
+    public function check(CheckVoucherRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        return response()->json([
+            'exists' => Voucher::existsForFlight($data['flightNumber'], $data['date']),
+        ]);
+    }
 
     /**
      * POST /api/generate
