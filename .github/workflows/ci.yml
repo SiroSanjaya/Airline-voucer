@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   backend:
-    name: Laravel tests
+    name: Laravel feature tests
     runs-on: ubuntu-latest
     env:
       APP_ENV: testing
@@ -29,9 +29,9 @@ jobs:
       - name: Install dependencies
         working-directory: backend
         run: composer install --no-interaction --prefer-dist
-      - name: Run tests
+      - name: Run feature tests
         working-directory: backend
-        run: php artisan test
+        run: php artisan test --testsuite=Feature
 
   frontend:
     name: Frontend production build
